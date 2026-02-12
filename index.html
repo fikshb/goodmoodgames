@@ -307,12 +307,12 @@ function spawnDots(){
         const v=mazeData[r][c];
         const cx=c*T+T/2, cy=r*T+T/2;
         if(v===1){ // dot (small burger)
-            const d=scene.add.circle(cx, cy, 3, 0xffd700, 0.9).setDepth(2);
+            const d=scene.add.text(cx, cy, '🍔', {fontSize:'12px'}).setOrigin(0.5).setDepth(2);
             d.dotRow=r; d.dotCol=c; d.eaten=false; d.isDot=true;
             dotSprites.push(d);
             GS.totalDots++;
-        } else if(v===3){ // power pellet
-            const d=scene.add.circle(cx, cy, 7, 0xffd700, 1).setDepth(2);
+        } else if(v===3){ // power pellet (big burger)
+            const d=scene.add.text(cx, cy, '🍔', {fontSize:'22px'}).setOrigin(0.5).setDepth(2);
             d.dotRow=r; d.dotCol=c; d.eaten=false; d.isPower=true;
             scene.tweens.add({targets:d,alpha:0.3,duration:400,yoyo:true,repeat:-1});
             dotSprites.push(d);
