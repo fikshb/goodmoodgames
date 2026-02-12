@@ -14,45 +14,36 @@
         .sidebar{width:320px;background:linear-gradient(180deg,#1a472a,#2d6a4f);padding:16px;display:flex;flex-direction:column;gap:10px;color:#fff;overflow-y:auto;}
         /* Joystick overlay (ML style) */
         .joystick-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:500;}
-        .joystick-zone{position:absolute;bottom:20px;left:20px;width:140px;height:140px;pointer-events:auto;touch-action:none;}
-        .joystick-base{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.08);border:2px solid rgba(255,215,0,0.3);}
-        .joystick-stick{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.6),rgba(255,215,0,0.25));border:2px solid rgba(255,215,0,0.7);transition:none;z-index:2;}
-        .joystick-arrows{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;}
-        .joystick-arrows span{position:absolute;font-size:14px;color:rgba(255,215,0,0.35);}
+        .joystick-zone{position:absolute;bottom:24px;left:20px;width:130px;height:130px;pointer-events:auto;touch-action:none;}
+        .joystick-base{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,0.06);border:2px solid rgba(255,215,0,0.2);}
+        .joystick-stick{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.5),rgba(255,215,0,0.15));border:2px solid rgba(255,215,0,0.5);z-index:2;}
+        .joystick-arrows{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100px;height:100px;}
+        .joystick-arrows span{position:absolute;font-size:12px;color:rgba(255,215,0,0.25);}
         .joystick-arrows .ja-up{top:2px;left:50%;transform:translateX(-50%);}
         .joystick-arrows .ja-down{bottom:2px;left:50%;transform:translateX(-50%);}
         .joystick-arrows .ja-left{left:2px;top:50%;transform:translateY(-50%);}
         .joystick-arrows .ja-right{right:2px;top:50%;transform:translateY(-50%);}
-        /* Mobile start button overlay */
-        .mobile-start-btn{position:absolute;bottom:20px;right:20px;width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ffaa00);border:3px solid rgba(255,255,255,0.4);color:#1a472a;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:manipulation;cursor:pointer;text-transform:uppercase;box-shadow:0 4px 15px rgba(0,0,0,0.4);}
-        .mobile-start-btn:active{transform:scale(0.92);}
+        /* Mobile buttons overlay */
+        .mobile-btns{position:absolute;bottom:24px;right:16px;display:flex;flex-direction:column;gap:10px;pointer-events:auto;align-items:center;}
+        .mobile-btn-circle{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer;touch-action:manipulation;text-transform:uppercase;box-shadow:0 3px 12px rgba(0,0,0,0.4);border:2px solid rgba(255,255,255,0.3);}
+        .mobile-btn-circle:active{transform:scale(0.9);}
+        .mb-start{background:linear-gradient(135deg,#ffd700,#ffaa00);color:#1a472a;}
+        .mb-reset{background:rgba(255,255,255,0.12);color:#fff;width:44px;height:44px;font-size:9px;border-color:rgba(255,255,255,0.2);}
         /* Mobile stats bar */
-        .mobile-stats{display:none;position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,0.7);padding:4px 12px;z-index:400;backdrop-filter:blur(4px);}
-        .mobile-stats-inner{display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:11px;gap:6px;}
-        .mobile-stats-inner .ms-item{display:flex;align-items:center;gap:3px;}
+        .mobile-stats{display:none;position:fixed;top:0;left:0;width:100%;background:linear-gradient(180deg,rgba(0,0,0,0.75),rgba(0,0,0,0));padding:6px 12px 14px;z-index:400;}
+        .mobile-stats-inner{display:flex;justify-content:center;align-items:center;color:#fff;font-size:11px;gap:10px;flex-wrap:wrap;}
+        .mobile-stats-inner .ms-item{display:flex;align-items:center;gap:2px;}
         .mobile-stats-inner .ms-val{color:#ffd700;font-weight:700;}
-        /* Mobile responsive */
+        /* Mobile responsive - FULLSCREEN */
         @media(max-width:960px){
-            body{align-items:flex-start;overflow-y:auto;padding:0;}
-            .game-wrapper{flex-direction:column;border-radius:0;width:100vw;min-height:100vh;}
-            #game-container{width:100vw;display:flex;justify-content:center;background:#000;position:relative;}
-            #game-container canvas{width:100vw!important;height:100vw!important;max-height:100vh;object-fit:contain;}
-            .sidebar{width:100%;padding:12px 16px;gap:8px;}
-            .sidebar-header .logo-circle{width:50px;height:50px;}
-            .sidebar-header h1{font-size:15px;}
-            .instructions-box{display:none;}
-            .stats-box{padding:8px;}
-            .stat-row{padding:3px 0;font-size:12px;}
-            .buttons-section{gap:6px;}
-            .game-btn{padding:8px;font-size:12px;}
+            html,body{height:100%;overflow:hidden;background:#000;}
+            body{padding:0;align-items:center;justify-content:center;}
+            .game-wrapper{flex-direction:column;border-radius:0;width:100vw;height:100vh;position:fixed;top:0;left:0;z-index:1;}
+            #game-container{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#000;position:relative;overflow:hidden;}
+            #game-container canvas{max-width:100vw!important;max-height:100vh!important;width:auto!important;height:auto!important;object-fit:contain;}
+            .sidebar{display:none!important;}
             .joystick-overlay{display:block;}
             .mobile-stats{display:block;}
-        }
-        @media(max-width:960px) and (orientation:landscape){
-            #game-container canvas{width:auto!important;height:100vh!important;}
-            .sidebar{display:none;}
-            .joystick-zone{bottom:10px;left:10px;}
-            .mobile-start-btn{bottom:10px;right:10px;}
         }
         .sidebar-header{text-align:center;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,0.15);}
         .sidebar-header .logo-circle{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #ffd700;margin-bottom:4px;}
@@ -155,7 +146,7 @@
         </div>
     </div>
 
-    <!-- Mobile joystick overlay (ML style) -->
+    <!-- Mobile joystick overlay (ML style) - fullscreen -->
     <div class="joystick-overlay" id="joystick-overlay">
         <div class="joystick-zone" id="joystick-zone">
             <div class="joystick-base"></div>
@@ -167,7 +158,10 @@
             </div>
             <div class="joystick-stick" id="joystick-stick"></div>
         </div>
-        <div class="mobile-start-btn" id="mobile-start-btn" onclick="mobileStartBtn()">MULAI</div>
+        <div class="mobile-btns">
+            <div class="mobile-btn-circle mb-start" id="mobile-start-btn" onclick="mobileStartBtn()">MULAI</div>
+            <div class="mobile-btn-circle mb-reset" onclick="mobileResetBtn()">RESET</div>
+        </div>
     </div>
 
     <!-- Mobile top stats bar -->
@@ -176,8 +170,8 @@
             <div class="ms-item">&#127828;<span class="ms-val" id="ms-score">0/0</span></div>
             <div class="ms-item">&#11088;<span class="ms-val" id="ms-points">0</span></div>
             <div class="ms-item">&#9200;<span class="ms-val" id="ms-time">0s</span></div>
-            <div class="ms-item" id="ms-lives-wrap">&#10084;&#65039;<span class="ms-val" id="ms-lives">3</span></div>
-            <div class="ms-item" id="ms-power" style="display:none;color:#ff9500;">&#9889; <span class="ms-val" id="ms-power-t">8</span>s</div>
+            <div class="ms-item">&#10084;&#65039;<span class="ms-val" id="ms-lives">3</span></div>
+            <div class="ms-item" id="ms-power" style="display:none;color:#ff9500;">&#9889;<span class="ms-val" id="ms-power-t">8</span>s</div>
         </div>
     </div>
 
@@ -792,8 +786,8 @@ function gameOverFn(){
     },500);
 }
 
-function playAgain(){document.getElementById('win-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='RESET';}
-function playAgainGO(){document.getElementById('gameover-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='RESET';}
+function playAgain(){document.getElementById('win-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='PAUSE';}
+function playAgainGO(){document.getElementById('gameover-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='PAUSE';}
 
 // UI
 function updateUI(){
@@ -813,14 +807,28 @@ function copyCode(){
 // MOBILE JOYSTICK (ML STYLE)
 // =============================================================
 let isMobile=false;
+function scaleCanvas(){
+    if(!isMobile) return;
+    const canvas=document.querySelector('#game-container canvas');
+    if(!canvas) return;
+    const vw=window.innerWidth, vh=window.innerHeight;
+    const scale=Math.min(vw/GW, vh/GH);
+    canvas.style.width=Math.floor(GW*scale)+'px';
+    canvas.style.height=Math.floor(GH*scale)+'px';
+}
 function setupMobileControls(){
     isMobile=window.matchMedia('(max-width:960px)').matches || 'ontouchstart' in window;
     if(!isMobile) return;
 
+    // Scale canvas to fill screen
+    setTimeout(scaleCanvas, 100);
+    window.addEventListener('resize', scaleCanvas);
+    window.addEventListener('orientationchange', ()=>setTimeout(scaleCanvas,200));
+
     const zone=document.getElementById('joystick-zone');
     const stick=document.getElementById('joystick-stick');
-    const baseR=60; // joystick base radius
-    const deadZone=12;
+    const baseR=55; // joystick base radius
+    const deadZone=10;
     let dragging=false, centerX=0, centerY=0;
 
     zone.addEventListener('touchstart',e=>{
@@ -864,14 +872,19 @@ function setupMobileControls(){
 }
 
 function mobileStartBtn(){
-    const btn=document.getElementById('mobile-start-btn');
+    // Request fullscreen on first tap
+    try{
+        const el=document.documentElement;
+        if(!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+    }catch(e){}
     if(!GS.running && !GS.won && !GS.gameOver){
         startGame();
-        btn.textContent='RESET';
-    } else {
-        resetGame();
-        btn.textContent='MULAI';
+        document.getElementById('mobile-start-btn').textContent='PAUSE';
     }
+}
+function mobileResetBtn(){
+    resetGame();
+    document.getElementById('mobile-start-btn').textContent='MULAI';
 }
 
 // Update mobile stats bar
