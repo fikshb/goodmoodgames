@@ -12,31 +12,47 @@
         #game-container{flex-shrink:0;}
         #game-container canvas{display:block;}
         .sidebar{width:320px;background:linear-gradient(180deg,#1a472a,#2d6a4f);padding:16px;display:flex;flex-direction:column;gap:10px;color:#fff;overflow-y:auto;}
-        /* D-Pad */
-        .dpad-container{display:none;justify-content:center;padding:10px 0;touch-action:none;}
-        .dpad{position:relative;width:150px;height:150px;}
-        .dpad-btn{position:absolute;width:50px;height:50px;background:rgba(255,215,0,0.25);border:2px solid rgba(255,215,0,0.5);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#ffd700;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .1s;touch-action:manipulation;}
-        .dpad-btn:active,.dpad-btn.pressed{background:rgba(255,215,0,0.6);transform:scale(0.93);}
-        .dpad-up{top:0;left:50px;}
-        .dpad-down{bottom:0;left:50px;}
-        .dpad-left{top:50px;left:0;}
-        .dpad-right{top:50px;right:0;}
-        .dpad-center{top:50px;left:50px;background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);font-size:10px;color:rgba(255,255,255,0.3);cursor:default;}
+        /* Joystick overlay (ML style) */
+        .joystick-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:500;}
+        .joystick-zone{position:absolute;bottom:20px;left:20px;width:140px;height:140px;pointer-events:auto;touch-action:none;}
+        .joystick-base{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.08);border:2px solid rgba(255,215,0,0.3);}
+        .joystick-stick{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,0.6),rgba(255,215,0,0.25));border:2px solid rgba(255,215,0,0.7);transition:none;z-index:2;}
+        .joystick-arrows{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:110px;height:110px;}
+        .joystick-arrows span{position:absolute;font-size:14px;color:rgba(255,215,0,0.35);}
+        .joystick-arrows .ja-up{top:2px;left:50%;transform:translateX(-50%);}
+        .joystick-arrows .ja-down{bottom:2px;left:50%;transform:translateX(-50%);}
+        .joystick-arrows .ja-left{left:2px;top:50%;transform:translateY(-50%);}
+        .joystick-arrows .ja-right{right:2px;top:50%;transform:translateY(-50%);}
+        /* Mobile start button overlay */
+        .mobile-start-btn{position:absolute;bottom:20px;right:20px;width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ffaa00);border:3px solid rgba(255,255,255,0.4);color:#1a472a;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;pointer-events:auto;touch-action:manipulation;cursor:pointer;text-transform:uppercase;box-shadow:0 4px 15px rgba(0,0,0,0.4);}
+        .mobile-start-btn:active{transform:scale(0.92);}
+        /* Mobile stats bar */
+        .mobile-stats{display:none;position:fixed;top:0;left:0;width:100%;background:rgba(0,0,0,0.7);padding:4px 12px;z-index:400;backdrop-filter:blur(4px);}
+        .mobile-stats-inner{display:flex;justify-content:space-around;align-items:center;color:#fff;font-size:11px;gap:6px;}
+        .mobile-stats-inner .ms-item{display:flex;align-items:center;gap:3px;}
+        .mobile-stats-inner .ms-val{color:#ffd700;font-weight:700;}
         /* Mobile responsive */
         @media(max-width:960px){
             body{align-items:flex-start;overflow-y:auto;padding:0;}
             .game-wrapper{flex-direction:column;border-radius:0;width:100vw;min-height:100vh;}
-            #game-container{width:100vw;display:flex;justify-content:center;background:#000;}
-            #game-container canvas{width:100vw!important;height:auto!important;max-height:60vh;object-fit:contain;}
+            #game-container{width:100vw;display:flex;justify-content:center;background:#000;position:relative;}
+            #game-container canvas{width:100vw!important;height:100vw!important;max-height:100vh;object-fit:contain;}
             .sidebar{width:100%;padding:12px 16px;gap:8px;}
             .sidebar-header .logo-circle{width:50px;height:50px;}
             .sidebar-header h1{font-size:15px;}
             .instructions-box{display:none;}
-            .dpad-container{display:flex;}
             .stats-box{padding:8px;}
             .stat-row{padding:3px 0;font-size:12px;}
             .buttons-section{gap:6px;}
             .game-btn{padding:8px;font-size:12px;}
+            .joystick-overlay{display:block;}
+            .mobile-stats{display:block;}
+        }
+        @media(max-width:960px) and (orientation:landscape){
+            #game-container canvas{width:auto!important;height:100vh!important;}
+            .sidebar{display:none;}
+            .joystick-zone{bottom:10px;left:10px;}
+            .mobile-start-btn{bottom:10px;right:10px;}
         }
         .sidebar-header{text-align:center;padding-bottom:8px;border-bottom:2px solid rgba(255,255,255,0.15);}
         .sidebar-header .logo-circle{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #ffd700;margin-bottom:4px;}
@@ -120,15 +136,6 @@
                 <button class="game-btn btn-start" id="btn-start" onclick="startGame()">Mulai</button>
                 <button class="game-btn btn-reset" id="btn-reset" onclick="resetGame()">Reset</button>
             </div>
-            <div class="dpad-container" id="dpad-container">
-                <div class="dpad">
-                    <div class="dpad-btn dpad-up" data-dir="up">&#9650;</div>
-                    <div class="dpad-btn dpad-left" data-dir="left">&#9664;</div>
-                    <div class="dpad-center">D-PAD</div>
-                    <div class="dpad-btn dpad-right" data-dir="right">&#9654;</div>
-                    <div class="dpad-btn dpad-down" data-dir="down">&#9660;</div>
-                </div>
-            </div>
             <div class="instructions-box">
                 <h3>Cara Bermain</h3>
                 <p>Makan semua burger di labirin sambil hindari monster!</p>
@@ -145,6 +152,32 @@
                 </div>
                 <p style="margin-top:6px;font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;">Ambil Power Up untuk memakan monster! Skor combo: 200, 400, 800, 1600</p>
             </div>
+        </div>
+    </div>
+
+    <!-- Mobile joystick overlay (ML style) -->
+    <div class="joystick-overlay" id="joystick-overlay">
+        <div class="joystick-zone" id="joystick-zone">
+            <div class="joystick-base"></div>
+            <div class="joystick-arrows">
+                <span class="ja-up">&#9650;</span>
+                <span class="ja-down">&#9660;</span>
+                <span class="ja-left">&#9664;</span>
+                <span class="ja-right">&#9654;</span>
+            </div>
+            <div class="joystick-stick" id="joystick-stick"></div>
+        </div>
+        <div class="mobile-start-btn" id="mobile-start-btn" onclick="mobileStartBtn()">MULAI</div>
+    </div>
+
+    <!-- Mobile top stats bar -->
+    <div class="mobile-stats" id="mobile-stats">
+        <div class="mobile-stats-inner">
+            <div class="ms-item">&#127828;<span class="ms-val" id="ms-score">0/0</span></div>
+            <div class="ms-item">&#11088;<span class="ms-val" id="ms-points">0</span></div>
+            <div class="ms-item">&#9200;<span class="ms-val" id="ms-time">0s</span></div>
+            <div class="ms-item" id="ms-lives-wrap">&#10084;&#65039;<span class="ms-val" id="ms-lives">3</span></div>
+            <div class="ms-item" id="ms-power" style="display:none;color:#ff9500;">&#9889; <span class="ms-val" id="ms-power-t">8</span>s</div>
         </div>
     </div>
 
@@ -657,16 +690,19 @@ function activatePower(){
     GS.powered=true; GS.powerEnd=Date.now()+CONFIG.powerUpDuration; GS.combo=0;
     ghostObjs.forEach(g=>{if(g.state==='chase'){g.state='scared';g.dir={x:-g.dir.x,y:-g.dir.y};}});
     document.getElementById('power-indicator').classList.add('active');
+    if(isMobile) document.getElementById('ms-power').style.display='flex';
     if(powerIv) clearInterval(powerIv);
     powerIv=setInterval(()=>{
         const r=Math.max(0,Math.ceil((GS.powerEnd-Date.now())/1000));
         document.getElementById('power-timer').textContent=r;
+        if(isMobile) document.getElementById('ms-power-t').textContent=r;
         if(r<=0) clearInterval(powerIv);
     },100);
 }
 function endPower(){
     GS.powered=false; GS.combo=0;
     document.getElementById('power-indicator').classList.remove('active');
+    if(isMobile) document.getElementById('ms-power').style.display='none';
     if(powerIv) clearInterval(powerIv);
     ghostObjs.forEach(g=>{if(g.state==='scared'){g.state='chase';}});
 }
@@ -692,6 +728,7 @@ function startGame(){
         if(GS.running&&!GS.won&&!GS.gameOver){
             GS.elapsed=Math.floor((Date.now()-GS.startTime)/1000);
             document.getElementById('stat-time').textContent=GS.elapsed+'s';
+            if(isMobile) document.getElementById('ms-time').textContent=GS.elapsed+'s';
         }
     },1000);
     document.getElementById('btn-start').disabled=true;
@@ -755,8 +792,8 @@ function gameOverFn(){
     },500);
 }
 
-function playAgain(){document.getElementById('win-modal').classList.remove('active');resetGame();setTimeout(startGame,300);}
-function playAgainGO(){document.getElementById('gameover-modal').classList.remove('active');resetGame();setTimeout(startGame,300);}
+function playAgain(){document.getElementById('win-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='RESET';}
+function playAgainGO(){document.getElementById('gameover-modal').classList.remove('active');resetGame();setTimeout(startGame,300);if(isMobile)document.getElementById('mobile-start-btn').textContent='RESET';}
 
 // UI
 function updateUI(){
@@ -773,56 +810,85 @@ function copyCode(){
 }
 
 // =============================================================
-// TOUCH / MOBILE CONTROLS
+// MOBILE JOYSTICK (ML STYLE)
 // =============================================================
-function setupTouchControls(){
-    // D-Pad buttons
-    document.querySelectorAll('.dpad-btn').forEach(btn=>{
-        const dir=btn.dataset.dir;
-        const setDir=()=>{
-            if(!GS.running) startGame();
-            switch(dir){
-                case 'up': pendingDir={x:0,y:-1}; break;
-                case 'down': pendingDir={x:0,y:1}; break;
-                case 'left': pendingDir={x:-1,y:0}; break;
-                case 'right': pendingDir={x:1,y:0}; break;
-            }
-        };
-        btn.addEventListener('touchstart',e=>{e.preventDefault();btn.classList.add('pressed');setDir();},{passive:false});
-        btn.addEventListener('touchend',e=>{e.preventDefault();btn.classList.remove('pressed');},{passive:false});
-        btn.addEventListener('mousedown',e=>{btn.classList.add('pressed');setDir();});
-        btn.addEventListener('mouseup',()=>btn.classList.remove('pressed'));
-    });
+let isMobile=false;
+function setupMobileControls(){
+    isMobile=window.matchMedia('(max-width:960px)').matches || 'ontouchstart' in window;
+    if(!isMobile) return;
 
-    // Swipe on game canvas
-    let touchStartX=0, touchStartY=0;
-    const gc=document.getElementById('game-container');
-    gc.addEventListener('touchstart',e=>{
-        touchStartX=e.touches[0].clientX;
-        touchStartY=e.touches[0].clientY;
+    const zone=document.getElementById('joystick-zone');
+    const stick=document.getElementById('joystick-stick');
+    const baseR=60; // joystick base radius
+    const deadZone=12;
+    let dragging=false, centerX=0, centerY=0;
+
+    zone.addEventListener('touchstart',e=>{
         e.preventDefault();
+        dragging=true;
+        const rect=zone.getBoundingClientRect();
+        centerX=rect.left+rect.width/2;
+        centerY=rect.top+rect.height/2;
     },{passive:false});
-    gc.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
-    gc.addEventListener('touchend',e=>{
-        if(!e.changedTouches[0]) return;
-        const dx=e.changedTouches[0].clientX-touchStartX;
-        const dy=e.changedTouches[0].clientY-touchStartY;
-        const minSwipe=20;
-        if(Math.abs(dx)<minSwipe && Math.abs(dy)<minSwipe) return;
-        if(!GS.running) startGame();
-        if(Math.abs(dx)>Math.abs(dy)){
-            pendingDir=dx>0?{x:1,y:0}:{x:-1,y:0};
-        } else {
-            pendingDir=dy>0?{x:0,y:1}:{x:0,y:-1};
+
+    document.addEventListener('touchmove',e=>{
+        if(!dragging) return;
+        e.preventDefault();
+        const t=e.touches[0];
+        let dx=t.clientX-centerX, dy=t.clientY-centerY;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        const maxDist=baseR-10;
+        if(dist>maxDist){dx=dx/dist*maxDist;dy=dy/dist*maxDist;}
+        stick.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+
+        if(dist>deadZone){
+            if(!GS.running && !GS.won && !GS.gameOver) startGame();
+            if(Math.abs(dx)>Math.abs(dy)){
+                pendingDir=dx>0?{x:1,y:0}:{x:-1,y:0};
+            } else {
+                pendingDir=dy>0?{x:0,y:1}:{x:0,y:-1};
+            }
         }
     },{passive:false});
 
-    // Prevent zoom on double tap
-    document.addEventListener('touchstart',e=>{if(e.touches.length>1) e.preventDefault();},{passive:false});
+    const endDrag=()=>{
+        dragging=false;
+        stick.style.transform='translate(-50%,-50%)';
+    };
+    document.addEventListener('touchend',endDrag);
+    document.addEventListener('touchcancel',endDrag);
+
+    // Prevent scroll/zoom
+    document.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault();},{passive:false});
+    document.getElementById('game-container').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 }
 
+function mobileStartBtn(){
+    const btn=document.getElementById('mobile-start-btn');
+    if(!GS.running && !GS.won && !GS.gameOver){
+        startGame();
+        btn.textContent='RESET';
+    } else {
+        resetGame();
+        btn.textContent='MULAI';
+    }
+}
+
+// Update mobile stats bar
+function updateMobileStats(){
+    if(!isMobile) return;
+    document.getElementById('ms-score').textContent=GS.score+'/'+GS.totalDots;
+    document.getElementById('ms-points').textContent=GS.points;
+    document.getElementById('ms-time').textContent=GS.elapsed+'s';
+    document.getElementById('ms-lives').textContent=GS.lives;
+}
+
+// Patch updateUI and timer to also update mobile stats
+const _origUpdateUI=updateUI;
+updateUI=function(){_origUpdateUI();updateMobileStats();};
+
 // INIT
-preloadChar().then(()=>{launchGame();setupTouchControls();});
+preloadChar().then(()=>{launchGame();setupMobileControls();});
 </script>
 </body>
 </html>
